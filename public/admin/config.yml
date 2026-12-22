@@ -1,0 +1,97 @@
+# Style Muse admin (Sveltia CMS). Open https://shopstylemuse.me/admin/
+# Every "Publish" commits to GitHub; Cloudflare Pages rebuilds the site in 1-2 minutes.
+backend:
+  name: github
+  repo: hasnain833/shopstylemuse
+  branch: main
+
+site_url: https://shopstylemuse.me
+display_url: https://shopstylemuse.me
+
+media_folder: public/images
+public_folder: /images
+
+# Phone photos are converted to WebP and shrunk in the browser before upload.
+media_libraries:
+  all:
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1200
+        height: 1500
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    folder: /content/products
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    summary: "{{name}}"
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: Product name, widget: string }
+      - name: slug
+        label: URL slug
+        widget: string
+        hint: "Lowercase words joined by dashes, e.g. cream-wool-scarf. Becomes shopstylemuse.me/shop/<slug>/. Do not change it after publishing."
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only']
+      - name: category
+        label: Collection
+        widget: select
+        # ponytail: mirrors `categories` in src/data/products.ts; update both when adding a collection
+        options:
+          - { label: Chic Outfit Inspo, value: chic-outfit-inspo }
+          - { label: Little Luxuries, value: little-luxuries }
+          - { label: Christmas & Holiday Aesthetic, value: christmas-holiday }
+          - { label: Beauty & Glow Up, value: beauty-glow-up }
+          - { label: Dreamy Home Aesthetic, value: dreamy-home }
+          - { label: Soft Life & Self-Care, value: soft-life-self-care }
+          - { label: Kitchen & Home Finds, value: kitchen-home-finds }
+      - { name: image, label: Photo, widget: image, required: false, hint: "Portrait photo works best (4:5). Without a photo, the product name is shown on a beige tile." }
+      - { name: alt, label: Photo description, widget: string, hint: "What the photo shows, for screen readers and Google, e.g. 'Cream wool scarf folded on a chair'" }
+      - { name: blurb, label: Short description, widget: text, hint: "One or two sentences shown on product cards" }
+      - { name: why, label: Why we picked it, widget: text }
+      - { name: asin, label: Amazon ASIN, widget: string, hint: "The code after /dp/ in the Amazon link, e.g. B0CTQ73CSQ" }
+      - { name: affiliateUrl, label: Affiliate link, widget: string, required: false, hint: "Your Amazon Associates link. If empty, the plain Amazon page is used." }
+      - { name: priceNote, label: Price note, widget: string, required: false, hint: "e.g. $55.99 when checked 21 Dec 2026. If empty, 'Check current price' is shown." }
+      - { name: featured, label: "Show in 'This season’s edit' on the home page", widget: boolean, required: false, default: false }
+      - { name: look, label: "Show in 'The Christmas table, piece by piece'", widget: boolean, required: false, default: false }
+      - { name: nye, label: "Show in 'New Year’s Eve, sorted'", widget: boolean, required: false, default: false }
+      - { name: gift, label: Gift pick, widget: boolean, required: false, default: false }
+      - { name: order, label: Sort order, widget: number, value_type: int, default: 500, hint: "Lower numbers appear first. Existing products use 10, 20, 30 and so on." }
+
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    folder: /content/guides
+    format: json
+    create: true
+    delete: true
+    slug: "{{fields.slug}}"
+    summary: "{{title}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - name: slug
+        label: URL slug
+        widget: string
+        hint: "Becomes shopstylemuse.me/guides/<slug>/. Do not change it after publishing."
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Use lowercase letters, numbers and dashes only']
+      - { name: dek, label: Subtitle, widget: text }
+      - name: intro
+        label: Intro paragraphs
+        widget: list
+        field: { name: paragraph, label: Paragraph, widget: text }
+      - name: productSlugs
+        label: Products in this guide
+        widget: relation
+        collection: products
+        value_field: "{{fields.slug}}"
+        search_fields: [name]
+        display_fields: [name]
+        multiple: true
+      - { name: closing, label: Closing paragraph, widget: text }
+      - { name: order, label: Sort order, widget: number, value_type: int, default: 500 }
