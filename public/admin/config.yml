@@ -4,6 +4,8 @@ backend:
   name: github
   repo: hasnain833/shopstylemuse
   branch: main
+  # Token login only: "Sign In with GitHub" needs an OAuth server, which Cloudflare Pages doesn't provide
+  auth_methods: [token]
 
 site_url: https://shopstylemuse.me
 display_url: https://shopstylemuse.me
