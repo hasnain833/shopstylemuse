@@ -1,11 +1,17 @@
 {
-  "order": 170,
-  "slug": "mushroom-table-lamp",
   "name": "Vintage Mushroom Table Lamp",
-  "asin": "B0DSLCQMXR",
+  "slug": "mushroom-table-lamp",
   "category": "dreamy-home",
+  "image": "/images/mushroom-table-lamp.webp",
   "alt": "Vintage mushroom table lamp",
   "blurb": "A small vintage-style mushroom lamp for bedside tables and reading corners.",
   "why": "Low, warm light at exactly the height a room needs it.",
-  "gift": true
+  "asin": "B0DSLCQMXR",
+  "affiliateUrl": "",
+  "priceNote": "",
+  "featured": false,
+  "look": false,
+  "nye": false,
+  "gift": true,
+  "order": 170
 }
