@@ -1,11 +1,17 @@
 {
-  "order": 140,
-  "slug": "heatless-curling-rod",
   "name": "Heatless Curling Rod Headband",
-  "asin": "B0995H2VTL",
+  "slug": "heatless-curling-rod",
   "category": "beauty-glow-up",
+  "image": "/images/heatless-curling-rod.webp",
   "alt": "Heatless curling rod headband",
   "blurb": "Wrap damp hair at night, wake to soft curls without heat damage.",
   "why": "The lowest-effort good hair day there is.",
-  "gift": true
+  "asin": "B0995H2VTL",
+  "affiliateUrl": "",
+  "priceNote": "",
+  "featured": false,
+  "look": false,
+  "nye": false,
+  "gift": true,
+  "order": 140
 }
