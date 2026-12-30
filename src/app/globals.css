@@ -1,7 +1,7 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-html{scroll-behavior:smooth}body{background:#FAF6EF;color:#2E2A24}
-::selection{background:#E3D5BE}
-.focus-ring:focus-visible{outline:2px solid #8C6D3F;outline-offset:2px}
-[id]{scroll-margin-top:7rem}
+html{scroll-behavior:smooth;scrollbar-width:none}html::-webkit-scrollbar{display:none}body{background:#FBF9F6;color:#151412}
+::selection{background:#E9D7D9}
+.focus-ring:focus-visible{outline:2px solid #7A1F2B;outline-offset:2px}
+[id]{scroll-margin-top:1.5rem}
 summary::-webkit-details-marker{display:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

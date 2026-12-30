@@ -1,20 +1,24 @@
-import {notFound} from 'next/navigation';import ProductCard from '@/components/ProductCard';
-import {guides} from '@/data/guides';import {products} from '@/data/products';
+import {notFound} from 'next/navigation';import ProductCard from '@/components/ProductCard';import {SectionTitle} from '@/components/Chrome';
+import {guides,guideProducts,guideCover} from '@/data/guides';
 export function generateStaticParams(){return guides.map(g=>({slug:g.slug}))}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const g=guides.find(x=>x.slug===slug);return{title:g?.title,description:g?.dek}}
 export default async function GuidePage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;
  const g=guides.find(x=>x.slug===slug);if(!g)notFound();
- const items=g.productSlugs.map(s=>products.find(p=>p.slug===s)).filter(Boolean) as typeof products;
- return(<article className="mx-auto max-w-6xl px-5 py-14">
- <div className="mx-auto max-w-3xl">
-  <p className="text-sm text-golddeep">Guide</p>
-  <h1 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">{g.title}</h1>
-  <p className="mt-4 text-lg leading-relaxed text-muted">{g.dek}</p>
-  {g.intro.map((para,i)=><p key={i} className="mt-5 leading-[1.85] text-ink/90">{para}</p>)}
-  <p className="mt-6 text-xs text-muted">Affiliate link — I may earn a commission from qualifying purchases.</p>
+ const items=guideProducts(g);const cover=guideCover(g);
+ return(<article className="pb-4 pt-14">
+ <header className="mx-auto max-w-3xl px-5 text-center">
+  <p className="text-sm text-wine">Guide</p>
+  <h1 className="mt-4 font-serif text-[40px] leading-[1.05] md:text-[64px]">{g.title}</h1>
+  <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-muted">{g.dek}</p>
+ </header>
+ {cover&&<figure className="mx-auto mt-12 max-w-6xl px-5"><img src={cover.image} alt={cover.alt} className="aspect-[16/9] w-full object-cover"/></figure>}
+ <div className="mx-auto mt-12 max-w-2xl px-5">
+  {g.intro.map((para,i)=><p key={i} className={`mt-6 text-[17px] leading-[1.85] first:mt-0 ${i===0?'first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-serif first-letter:text-[68px] first-letter:leading-[0.8] first-letter:text-wine':''}`}>{para}</p>)}
+  <p className="mt-8 text-xs text-muted">Affiliate link — I may earn a commission from qualifying purchases.</p>
  </div>
- <section aria-label="Products in this guide" className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-  {items.map(p=><ProductCard key={p.slug} p={p}/>)}
+ <section className="mx-auto mt-20 max-w-6xl px-5">
+  <SectionTitle eyebrow="Shop the story" title="Everything in this guide"/>
+  <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">{items.map(p=><ProductCard key={p.slug} p={p}/>)}</div>
  </section>
- <p className="mx-auto mt-12 max-w-3xl leading-[1.85] text-ink/90">{g.closing}</p>
+ <p className="mx-auto mt-16 max-w-2xl border-t border-ink px-5 pt-8 font-serif text-2xl leading-snug">{g.closing}</p>
  </article>)}
