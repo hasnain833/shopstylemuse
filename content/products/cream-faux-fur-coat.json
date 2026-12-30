@@ -1,11 +1,17 @@
 {
-  "order": 30,
-  "slug": "cream-faux-fur-coat",
   "name": "Cream Long Faux-Fur Coat",
-  "asin": "B0HGDJGS7T",
+  "slug": "cream-faux-fur-coat",
   "category": "chic-outfit-inspo",
+  "image": "/images/cream-faux-fur-coat.webp",
   "alt": "Cream long faux-fur coat",
   "blurb": "A long cream faux-fur coat for cold evenings and dressed-up winter outfits.",
   "why": "Throws over anything — denim, dresses, tailoring — and finishes the look.",
-  "gift": true
+  "asin": "B0HGDJGS7T",
+  "affiliateUrl": "",
+  "priceNote": "",
+  "featured": false,
+  "look": false,
+  "nye": false,
+  "gift": true,
+  "order": 30
 }
