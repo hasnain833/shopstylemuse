@@ -1,11 +1,17 @@
 {
-  "order": 50,
-  "slug": "chunky-gold-bangle-set",
   "name": "Chunky Gold Bangle Bracelet Set",
-  "asin": "B0FNMGQDYM",
+  "slug": "chunky-gold-bangle-set",
   "category": "little-luxuries",
+  "image": "/images/chunky-gold-bangle-set.webp",
   "alt": "Chunky gold bangle bracelets",
   "blurb": "Sculptural chunky gold bangles to stack over knit sleeves or bare wrists.",
   "why": "The fastest way to make a plain outfit look styled.",
-  "gift": true
+  "asin": "B0FNMGQDYM",
+  "affiliateUrl": "",
+  "priceNote": "",
+  "featured": false,
+  "look": false,
+  "nye": false,
+  "gift": true,
+  "order": 50
 }
