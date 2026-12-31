@@ -9,9 +9,7 @@ export const categories:Category[]=[
  {slug:'soft-life-self-care',name:'Soft Life & Self-Care',blurb:'Sleep, rest and small rituals that make home feel like a reset.'},
  {slug:'kitchen-home-finds',name:'Kitchen & Home Finds',blurb:'Coffee corners, hosting pieces and practical finds with a pretty finish.'},
 ];
-export type Product={slug:string;name:string;asin:string;category:string;image?:string;alt:string;blurb:string;why:string;details?:string;priceNote?:string;featured?:boolean;look?:boolean;nye?:boolean;gift?:boolean;order?:number;
- // TODO(Hasnain): paste your affiliate link here when ready. Until then the plain product URL below is used.
- affiliateUrl?:string};
+export type Product={slug:string;name:string;asin:string;category:string;image?:string;alt:string;blurb:string;why:string;details?:string;priceNote?:string;featured?:boolean;look?:boolean;nye?:boolean;gift?:boolean;order?:number};
 // Products live in content/products/*.json, edited through the /admin CMS.
 // Empty strings from the CMS are dropped so optional fields stay undefined.
 export function readJsonDir<T extends {order?:number}>(dir:string):T[]{
@@ -21,7 +19,9 @@ export function readJsonDir<T extends {order?:number}>(dir:string):T[]{
   .sort((a,b)=>(a.order??999)-(b.order??999));
 }
 export const products=readJsonDir<Product>('content/products');
-export const productUrl=(p:Product)=>p.affiliateUrl??`https://www.amazon.com/dp/${p.asin}`;
+// Direct links only: Pinterest may block sites that use shorteners or redirect chains
+const AMAZON_TAG='stylemuse0b-20';
+export const productUrl=(p:Product)=>`https://www.amazon.com/dp/${p.asin}?tag=${AMAZON_TAG}`;
 // Split CMS text into paragraphs on blank lines
 export const paragraphs=(t:string)=>t.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
 // Only product pages with a real write-up go to Google; thin ones hurt AdSense review

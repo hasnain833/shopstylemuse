@@ -39,10 +39,10 @@ Content lives in `content/products/*.json` and `content/guides/*.json`.
 Collections (categories) are still in `src/data/products.ts`; adding one means updating that
 list and the `category` options in `public/admin/config.yml`.
 
-## Affiliate links (TODO)
-Product links currently point to plain `https://www.amazon.com/dp/ASIN` URLs.
-To earn commission, paste your affiliate link into the **Affiliate link** field of each
-product in the admin panel. Nothing else needs to change.
+## Affiliate links
+Every product links straight to `https://www.amazon.com/dp/ASIN?tag=stylemuse0b-20`.
+The link is built from the product's ASIN; the tag is `AMAZON_TAG` in `src/data/products.ts`.
+Do not use short links: Pinterest may block sites for redirect chains.
 
 ## Prices
 `priceNote` is only set where a dated price was recorded during research
