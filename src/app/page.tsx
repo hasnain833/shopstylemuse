@@ -25,7 +25,7 @@ export default function Home(){
     <p className="mt-3 max-w-xl leading-relaxed text-muted">{lead.dek}</p>
    </Link>
    <ol className="flex flex-col">
-    {rest.map((g,i)=>{const c=guideCover(g);return(<li key={g.slug} className="border-b border-line py-6 first:pt-0">
+    {rest.slice(0,4).map((g,i)=>{const c=guideCover(g);return(<li key={g.slug} className="border-b border-line py-6 first:pt-0">
      <Link href={`/guides/${g.slug}/`} className="focus-ring group grid grid-cols-[104px_1fr] gap-5">
       {c?<img src={c.image} alt={c.alt} className="aspect-[4/5] w-full object-cover"/>:<span className="aspect-[4/5] bg-sand"/>}
       <span><span className="text-sm text-wine">{no(i+2)}</span>
