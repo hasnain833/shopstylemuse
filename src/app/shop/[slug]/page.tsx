@@ -1,7 +1,7 @@
 import Link from 'next/link';import {notFound} from 'next/navigation';import ProductCard from '@/components/ProductCard';import {SectionTitle} from '@/components/Chrome';
-import {products,productUrl,categoryName,byCategory} from '@/data/products';
+import {products,productUrl,categoryName,byCategory,isIndexable,paragraphs} from '@/data/products';
 export function generateStaticParams(){return products.map(p=>({slug:p.slug}))}
-export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=products.find(x=>x.slug===slug);return{title:p?.name,description:p?.blurb}}
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=products.find(x=>x.slug===slug);return{title:p?.name,description:p?.blurb,robots:{index:!!p&&isIndexable(p),follow:true}}}
 export default async function ProductPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;
  const p=products.find(x=>x.slug===slug);if(!p)notFound();
  const related=byCategory(p.category).filter(x=>x.slug!==p.slug).slice(0,4);
@@ -23,6 +23,7 @@ export default async function ProductPage({params}:{params:Promise<{slug:string}
    </div>
   </div>
  </div>
+ {p.details&&<section className="mt-16 max-w-2xl"><h2 className="font-serif text-[32px] leading-[1.1]">Before you buy</h2>{paragraphs(p.details).map((t,i)=><p key={i} className="mt-5 text-[17px] leading-[1.85]">{t}</p>)}</section>}
  {related.length>0&&<section className="mt-24"><SectionTitle eyebrow={categoryName(p.category)} title="You may also like" more={['See the collection',`/category/${p.category}/`]}/>
  <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4">{related.map(r=><ProductCard key={r.slug} p={r}/>)}</div></section>}
  </article>)}

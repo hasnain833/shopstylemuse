@@ -57,6 +57,7 @@ collections:
       - { name: alt, label: Photo description, widget: string, hint: "What the photo shows, for screen readers and Google, e.g. 'Cream wool scarf folded on a chair'" }
       - { name: blurb, label: Short description, widget: text, hint: "One or two sentences shown on product cards" }
       - { name: why, label: Why we picked it, widget: text }
+      - { name: details, label: Full write-up, widget: text, required: false, hint: "150+ words: who it suits, pros and cons, how to use it. Leave a blank line between paragraphs. Under 150 words, the page is hidden from Google." }
       - { name: asin, label: Amazon ASIN, widget: string, hint: "The code after /dp/ in the Amazon link, e.g. B0CTQ73CSQ" }
       - { name: affiliateUrl, label: Affiliate link, widget: string, required: false, hint: "Your Amazon Associates link. If empty, the plain Amazon page is used." }
       - { name: priceNote, label: Price note, widget: string, required: false, hint: "e.g. $55.99 when checked 21 Dec 2026. If empty, 'Check current price' is shown." }
@@ -87,6 +88,15 @@ collections:
         label: Intro paragraphs
         widget: list
         field: { name: paragraph, label: Paragraph, widget: text }
+      - name: sections
+        label: Article sections
+        label_singular: Section
+        widget: list
+        required: false
+        fields:
+          - { name: heading, label: Heading, widget: string }
+          - { name: body, label: Text, widget: text, hint: "Leave a blank line between paragraphs" }
+      - { name: draft, label: "Draft (hidden from the live site)", widget: boolean, required: false, default: false }
       - name: productSlugs
         label: Products in this guide
         widget: relation

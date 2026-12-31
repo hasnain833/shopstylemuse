@@ -9,7 +9,7 @@ export const categories:Category[]=[
  {slug:'soft-life-self-care',name:'Soft Life & Self-Care',blurb:'Sleep, rest and small rituals that make home feel like a reset.'},
  {slug:'kitchen-home-finds',name:'Kitchen & Home Finds',blurb:'Coffee corners, hosting pieces and practical finds with a pretty finish.'},
 ];
-export type Product={slug:string;name:string;asin:string;category:string;image?:string;alt:string;blurb:string;why:string;priceNote?:string;featured?:boolean;look?:boolean;nye?:boolean;gift?:boolean;order?:number;
+export type Product={slug:string;name:string;asin:string;category:string;image?:string;alt:string;blurb:string;why:string;details?:string;priceNote?:string;featured?:boolean;look?:boolean;nye?:boolean;gift?:boolean;order?:number;
  // TODO(Hasnain): paste your affiliate link here when ready. Until then the plain product URL below is used.
  affiliateUrl?:string};
 // Products live in content/products/*.json, edited through the /admin CMS.
@@ -22,5 +22,9 @@ export function readJsonDir<T extends {order?:number}>(dir:string):T[]{
 }
 export const products=readJsonDir<Product>('content/products');
 export const productUrl=(p:Product)=>p.affiliateUrl??`https://www.amazon.com/dp/${p.asin}`;
+// Split CMS text into paragraphs on blank lines
+export const paragraphs=(t:string)=>t.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+// Only product pages with a real write-up go to Google; thin ones hurt AdSense review
+export const isIndexable=(p:Product)=>(p.details??'').split(/\s+/).filter(Boolean).length>=150;
 export const byCategory=(slug:string)=>products.filter(p=>p.category===slug);
 export const categoryName=(slug:string)=>categories.find(c=>c.slug===slug)?.name??slug;

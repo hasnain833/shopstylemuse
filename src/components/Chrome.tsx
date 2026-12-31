@@ -34,6 +34,8 @@ export function Footer(){return(<footer className="mt-24 border-t border-ink">
 <ul className="mt-4 space-y-2 text-sm text-muted">
 <li><Link className="focus-ring hover:text-ink" href="/guides/">Guides</Link></li>
 <li><Link className="focus-ring hover:text-ink" href="/about/">About</Link></li>
+<li><Link className="focus-ring hover:text-ink" href="/contact/">Contact</Link></li>
+<li><Link className="focus-ring hover:text-ink" href="/terms/">Terms</Link></li>
 <li><Link className="focus-ring hover:text-ink" href="/privacy/">Privacy Policy</Link></li>
 <li><Link className="focus-ring hover:text-ink" href="/disclosure/">Affiliate Disclosure</Link></li></ul></nav>
 </div>
